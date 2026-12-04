@@ -114,6 +114,35 @@ run_scheme("(matvec (mat [1 0] [0 1]) [3 4])")  # [3.0, 4.0]
 run_scheme("(cross [1 0 0] [0 1 0])")  # [0.0, 0.0, 1.0]
 ```
 
+### Visualizing the compiler stages
+
+`neural_compiler.visualize` draws every intermediate form of a program: the
+AST, the ANF (before and after tail-call optimization), the compute graph with
+the value of every node, and the slot instructions run by `DirectModule`.
+Output is deterministic: the same program always gives the same text, DOT and
+images.
+
+```bash
+# All stages as text
+python -m neural_compiler.visualize "(* (+ x 1) (- y 2))" -i x=4 -i y=7
+
+# Every stage as text, Graphviz DOT and SVG (SVG needs Graphviz installed)
+python -m neural_compiler.visualize "(* (+ x 1) (- y 2))" -i x=4 -i y=7 \
+    --output-dir stages -f txt,dot,svg
+```
+
+```python
+from neural_compiler.visualize import trace, to_text, to_dot, render
+
+t = trace("(* (+ x 1) (- y 2))", inputs={"x": 4.0, "y": 7.0})
+print(to_text(t.ast_diagram))
+print(t.instruction_listing)
+render(to_dot(t.graph_diagram), "graph.svg")
+```
+
+`examples/demo_visualize.py` draws seven example programs, including a
+tail-recursive `letrec` that becomes a `loop` and a recursive Fibonacci.
+
 ## Supported Operations
 
 The language supports 51 operations in four categories:
@@ -161,6 +190,7 @@ neural_compiler/
   ops/             # Primitive operation implementations (PyTorch)
   evaluator/       # DirectModule (primary), sequential engine, GNN module
   compiler.py      # Top-level compile_scheme() and run_scheme() API
+  visualize.py     # Deterministic drawings of every compiler stage
 examples/          # Paper experiments and hybrid architecture demos
 tests/             # Unit and integration tests
 benchmarks/        # Performance benchmarking suite
