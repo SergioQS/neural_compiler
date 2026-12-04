@@ -1,0 +1,26 @@
+digraph "ANF after tail-call optimization" {
+  graph [fontname="Helvetica", label="ANF after tail-call optimization", labelloc="t", ordering="out", rankdir="TB"];
+  node [fontname="Helvetica", style="filled"];
+  edge [fontname="Helvetica", fontsize="10"];
+  "n0" [fillcolor="#ead1dc", label="let __arg0", peripheries="2", shape="box", style="filled,rounded"];
+  "n1" [fillcolor="#fff2cc", label="+", shape="box"];
+  "n2" [fillcolor="#dbe9f6", label="x", shape="ellipse"];
+  "n3" [fillcolor="#eeeeee", label="1", shape="ellipse"];
+  "n4" [fillcolor="#ead1dc", label="let __arg1", shape="box", style="filled,rounded"];
+  "n5" [fillcolor="#fff2cc", label="-", shape="box"];
+  "n6" [fillcolor="#dbe9f6", label="y", shape="ellipse"];
+  "n7" [fillcolor="#eeeeee", label="2", shape="ellipse"];
+  "n8" [fillcolor="#fff2cc", label="*", shape="box"];
+  "n9" [fillcolor="#dbe9f6", label="__arg0", shape="ellipse"];
+  "n10" [fillcolor="#dbe9f6", label="__arg1", shape="ellipse"];
+  "n1" -> "n2";
+  "n1" -> "n3";
+  "n0" -> "n1" [label="value"];
+  "n5" -> "n6" [label="1"];
+  "n5" -> "n7" [label="2"];
+  "n4" -> "n5" [label="value"];
+  "n8" -> "n9";
+  "n8" -> "n10";
+  "n4" -> "n8" [label="in"];
+  "n0" -> "n4" [label="in"];
+}

@@ -1,0 +1,16 @@
+ANF after tail-call optimization
+let __arg0
+├── value: +
+│   ├── x
+│   └── 1
+└── in: let __arg1
+    ├── value: -
+    │   ├── 1: y
+    │   └── 2: 2
+    └── in: *
+        ├── __arg0
+        └── __arg1
+
+let __arg0 = (+ x 1) in
+let __arg1 = (- y 2) in
+(* __arg0 __arg1)

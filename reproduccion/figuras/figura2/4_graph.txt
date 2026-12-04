@@ -1,0 +1,8 @@
+Compute graph (evaluated)
+g0       x                 = 4
+g1       y                 = 7
+g2       1
+g3       + <- g0, g2       __arg0  = 5
+g4       2
+g5       - <- 1:g1, 2:g4   __arg1  = 5
+g6       * <- g3, g5       = 25  (output)
