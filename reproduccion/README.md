@@ -54,6 +54,8 @@ Versiones con las que se verificó (2 de diciembre de 2026):
 | Carpeta o archivo | Qué contiene |
 | --- | --- |
 | `reproduccion/resultados.md` | Nuestros números frente a los del artículo |
+| `reproduccion/figura2.py` | La Figura 2 del artículo, fase por fase |
+| `reproduccion/visualizador.md` | Cómo funciona el visualizador (`neural_compiler/visualize.py`) |
 | `reproduccion/plantilla_log.md` | Plantilla para registrar cada corrida |
 | `reproduccion/logs/` | Un log por corrida |
 | `reproduccion/figuras/` | Figuras generadas por nosotros |
@@ -61,7 +63,9 @@ Versiones con las que se verificó (2 de diciembre de 2026):
 | `video/` | Guion y material del video |
 
 El código original (`neural_compiler/`, `examples/`, `benchmarks/`, `tests/`)
-no se modifica.
+no se modifica. El aporte son archivos nuevos: `neural_compiler/visualize.py`,
+`tests/unit/test_visualize.py` y `examples/demo_visualize.py`, más una sección
+en el README principal.
 
 ## Ramas
 
